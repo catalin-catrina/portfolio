@@ -8,7 +8,6 @@ import {
   serverTimestamp,
 } from '@angular/fire/firestore';
 import { Post } from '../models/post.interface';
-import { AuthenticationService } from '../../auth/services/authentication.service';
 import { NotificationsService } from '../../../core/widgets/notifications/services/notifications.service';
 import { ProfileService } from '../../../shared/services/profile.service';
 
@@ -17,15 +16,19 @@ import { ProfileService } from '../../../shared/services/profile.service';
 })
 export class PostSharingService {
   private firestore = inject(Firestore);
-  private auth = inject(AuthenticationService);
   private notificationsService = inject(NotificationsService);
   private profileService = inject(ProfileService);
 
-  sharePost(userId: string, post: Post, description: string): void {
+  async sharePost(
+    userId: string,
+    post: Post,
+    description: string
+  ): Promise<Post | null> {
     const userProfile = this.profileService.userProfile();
     const postsCollection = collection(this.firestore, 'posts');
+    
     if (userProfile && userProfile.displayName) {
-      addDoc(postsCollection, {
+      const newPostRef = await addDoc(postsCollection, {
         userId: userId,
         userName: userProfile.displayName,
         post: description,
@@ -36,28 +39,32 @@ export class PostSharingService {
         originalPost: post.post,
         originalPoster: post.userName,
         originalPostId: post.id,
-      }).then(async (newPostRef) => {
-        const oldPostRef = doc(this.firestore, `posts/${post.id}`);
-        const oldPostSnap = await getDoc(oldPostRef);
-        const newPostSnap = await getDoc(newPostRef);
-
-        const oldPost = oldPostSnap.data() as Post;
-        const newPost = newPostSnap.data() as Post;
-
-        const resourceId = newPostSnap.id;
-        const fromName = newPost.userName;
-        const toId = oldPost.userId;
-        const toName = oldPost.userName;
-
-        this.notificationsService.createNotification(
-          resourceId,
-          userId,
-          fromName,
-          toId,
-          toName,
-          'share'
-        );
       });
+
+      const oldPostRef = doc(this.firestore, `posts/${post.id}`);
+      const oldPostSnap = await getDoc(oldPostRef);
+      const newPostSnap = await getDoc(newPostRef);
+
+      const oldPost = oldPostSnap.data() as Post;
+      const newPost = newPostSnap.data() as Post;
+
+      const resourceId = newPostSnap.id;
+      const fromName = newPost.userName;
+      const toId = oldPost.userId;
+      const toName = oldPost.userName;
+
+      this.notificationsService.createNotification(
+        resourceId,
+        userId,
+        fromName,
+        toId,
+        toName,
+        'share'
+      );
+
+      return newPost;
     }
+
+    return null;
   }
 }

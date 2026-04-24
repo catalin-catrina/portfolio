@@ -1,0 +1,16 @@
+export const firestoreMockFactory = () => ({
+  Firestore: {},
+  collection: jest.fn(),
+  doc: jest.fn(),
+  DocumentData: jest.fn(),
+  getDoc: jest.fn(),
+  getDocs: jest.fn(),
+  limit: jest.fn(),
+  onSnapshot: jest.fn(),
+  orderBy: jest.fn(),
+  query: jest.fn(),
+  startAfter: jest.fn(),
+  where: jest.fn(),
+  addDoc: jest.fn(),
+  serverTimestamp: jest.fn(),
+});

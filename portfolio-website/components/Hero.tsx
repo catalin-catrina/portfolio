@@ -5,7 +5,7 @@ import useIsMobile from "@/hooks/useIsMobile";
 
 import { motion, Variants } from "motion/react";
 
-import heroImg from "@/assets/hero.png";
+import heroImg from "@/assets/hero_v2.png";
 
 export const Hero = () => {
   const chars = (line: string) => Array.from(line);
@@ -72,7 +72,7 @@ I am a Frontend Developer with 4 years of industry experience, proficient in bot
                 variants={headerContainerVariant}
                 initial="start"
                 animate="end"
-                className="text-5xl lg:text-7xl text-center lg:text-left bg-linear-to-r from-fuchsia-600 via-sky-500 to-sky-500 bg-clip-text text-transparent leading-15 md:leading-20 lg:leading-25 tracking-wide uppercase"
+                className="text-5xl lg:text-7xl text-center lg:text-left text- leading-15 md:leading-20 lg:leading-25 tracking-wide uppercase"
               >
                 {"Frontend Developer".split("").map((letter, index) => (
                   <SPAN key={index} variants={spanVariant}>
@@ -108,8 +108,12 @@ I am a Frontend Developer with 4 years of industry experience, proficient in bot
                 </A>
               </div>
             </div>
-            <div className="hidden w-[80%] md:w-2/3 lg:w-1/3 lg:flex justify-center mr-12 lg:mr-0 mt-35">
-              <Image src={heroImg} alt="profile photo" />
+            <div className="hidden lg:flex overflow-hidden lg:mr-0">
+              <Image
+                src={heroImg}
+                alt="profile photo"
+                className="translate-x-[25%] translate-y-[-15%] max-w-none"
+              />
             </div>
           </div>
         </div>

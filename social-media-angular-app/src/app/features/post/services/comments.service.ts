@@ -25,42 +25,47 @@ export class CommentsService {
   private notificationsService = inject(NotificationsService);
   private profileService = inject(ProfileService);
 
-  postComment(
+  async postComment(
     comment: string,
     postId: string,
     userName: string,
     userId: string
-  ) {
+  ): Promise<Comment> {
     const commentsCollection = collection(this.firestore, 'comments');
-    addDoc(commentsCollection, {
+
+    const newCommentRef = await addDoc(commentsCollection, {
       postId: postId,
       userId: userId,
       comment: comment,
       userName: userName,
       createdAt: serverTimestamp(),
-    }).then(async (commRef) => {
-      const postRef = doc(this.firestore, `posts/${postId}`);
-      const postSnap = await getDoc(postRef);
-      const postData = postSnap.data() as Post;
-      const posterId = postData.userId;
-      const commenterProfile = this.profileService.userProfile();
-      const originalPosterProfile = await this.profileService.fetchUserById(
-        posterId
-      );
-      if (commenterProfile && originalPosterProfile && posterId) {
-        const commenterName = commenterProfile.displayName;
-        const originalPosterName = originalPosterProfile.displayName;
-
-        this.notificationsService.createNotification(
-          postId,
-          userId,
-          commenterName,
-          posterId,
-          originalPosterName,
-          'comment'
-        );
-      }
     });
+    const newCommentSnap = await getDoc(newCommentRef);
+    const newComment = newCommentSnap.data();
+
+    const postRef = doc(this.firestore, `posts/${postId}`);
+    const postSnap = await getDoc(postRef);
+    const postData = postSnap.data() as Post;
+    const posterId = postData.userId;
+    const commenterProfile = this.profileService.userProfile();
+    const originalPosterProfile = await this.profileService.fetchUserById(
+      posterId
+    );
+    if (commenterProfile && originalPosterProfile && posterId) {
+      const commenterName = commenterProfile.displayName;
+      const originalPosterName = originalPosterProfile.displayName;
+
+      this.notificationsService.createNotification(
+        postId,
+        userId,
+        commenterName,
+        posterId,
+        originalPosterName,
+        'comment'
+      );
+    }
+
+    return newComment as Comment;
   }
 
   getCommentsAndUserByPostId(postId: string): Observable<Comment[]> {

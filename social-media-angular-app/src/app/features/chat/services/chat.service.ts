@@ -14,8 +14,8 @@ export class ChatService {
     toId: string,
     content: string
   ): void {
-    const chatCollection = collection(this.firestore, 'chat');
     const sortedId = [fromId, toId].sort().join('_');
+    const chatCollection = collection(this.firestore, 'chat');
     const chatDocRef = doc(chatCollection, sortedId);
 
     setDoc(chatDocRef, { createdAt: serverTimestamp() }, { merge: true });

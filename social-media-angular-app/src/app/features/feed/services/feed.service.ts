@@ -47,7 +47,7 @@ export class FeedService {
     });
   }
 
-  private initializeFeed() {
+  initializeFeed() {
     if (this.followSubscription) {
       this.followSubscription();
       this.followSubscription = null;
