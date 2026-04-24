@@ -11,7 +11,7 @@ export const Education = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 3, type: "spring" }}
-          className="inline-block mb-20 text-6xl bg-linear-to-r from bg-fuchsia-600 to-sky-500 bg-clip-text text-transparent"
+          className="inline-block mb-20 text-6xl text-olive-100"
         >
           Education
         </motion.h2>

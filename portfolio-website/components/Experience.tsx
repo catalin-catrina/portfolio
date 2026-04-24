@@ -11,7 +11,7 @@ export const Experience = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 3, type: "spring" }}
-          className="inline-block mb-20 text-6xl bg-linear-to-r from bg-fuchsia-600 to-sky-500 bg-clip-text text-transparent"
+          className="inline-block mb-20 text-6xl text-olive-100"
         >
           Experience
         </motion.h2>
@@ -21,7 +21,7 @@ export const Experience = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 3, delay: 2, type: "spring" }}
-            className="absolute top-0 left-1/2 w-[1px] h-full bg-gray-700 z-[-1]"
+            className="absolute top-0 left-1/2 w-px h-full bg-gray-700 z-[-1]"
           ></motion.div>
           <motion.div
             initial={{ opacity: 0, y: 100 }}
@@ -41,12 +41,12 @@ export const Experience = () => {
               Cognizant Softvision
             </p>
             <p className="text-lg/8 text-gray-200 tracking-wide">
-              - Worked in an{" "}
+              - Worked in an
               <span className="font-semibold text-sky-500">Agile (Kanban</span>)
-              environment to maintain and improve an established{" "}
+              environment to maintain and improve an established
               <span className="font-semibold text-sky-500">
                 healthcare provider application
-              </span>{" "}
+              </span>
               using <span className="font-semibold text-sky-500">Angular</span>.
               <br />
               - Debugged and resolved complex issues within the existing
@@ -74,9 +74,11 @@ export const Experience = () => {
               Isidors Software Solutions
             </p>
             <p className="text-lg/8 text-gray-200 tracking-wide">
-              - Worked in an{" "}
-              <span className="font-semibold text-sky-500">Agile (Scrum)</span>{" "}
-              envrionment to develop essential <span className="font-semibold text-sky-500">Angular</span> components for an{" "}
+              - Worked in an
+              <span className="font-semibold text-sky-500">Agile (Scrum)</span>
+              envrionment to develop essential
+              <span className="font-semibold text-sky-500">Angular</span>
+              components for an
               <span className="font-semibold text-sky-500">
                 internal application
               </span>
@@ -103,22 +105,26 @@ export const Experience = () => {
               eLearning & Software
             </p>
             <p className="text-lg/8 text-gray-200 tracking-wide">
-              - Worked in a{" "}
-              <span className="font-semibold text-sky-500">Waterfall</span>{" "}
-              environment for clients in the{" "}
+              - Worked in a
+              <span className="font-semibold text-sky-500">Waterfall</span>
+              environment for clients in the
               <span className="font-semibold text-sky-500">
-              education and elearning industry
-              </span>{" "}
-              to <span className="font-semibold text-sky-500">redesign</span>{" "}
-              Moodle themes using{" "}
+                education and elearning industry
+              </span>
+              to <span className="font-semibold text-sky-500">redesign</span>
+              Moodle themes using
               <span className="font-semibold text-sky-500">Figma</span> , in
               order to boost user engagement and align with specific client
               requirements.
-              <br />-{" "}
+              <br />-
               <span className="font-semibold text-sky-500">
                 Integrated designs
-              </span>{" "}
-              into clean, responsive, mobile-first web interfaces, using  <span className="font-semibold text-sky-500">HTML, SCSS and jQuery</span>.
+              </span>
+              into clean, responsive, mobile-first web interfaces, using
+              <span className="font-semibold text-sky-500">
+                HTML, SCSS and jQuery
+              </span>
+              .
             </p>
           </motion.div>
         </div>

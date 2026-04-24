@@ -28,7 +28,7 @@ export const Skills = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 3, type: "spring" }}
-          className="inline-block mx-auto mb-20 bg-linear-to-r from-fuchsia-600 to-sky-500 bg-clip-text text-transparent text-6xl leading-15 tracking-wide"
+          className="inline-block mx-auto mb-20 bg-linear-to-r text-olive-100 text-6xl leading-15 tracking-wide"
         >
           Skills
         </motion.h2>

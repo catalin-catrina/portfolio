@@ -19,7 +19,7 @@ export const Contact = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 3, type: "spring" }}
-              className="inline-block text-5xl tracking-wide bg-linear-to-r from-fuchsia-600 to-sky-500 bg-clip-text text-transparent"
+              className="inline-block text-5xl tracking-wide text-olive-200"
             >
               Do you have a project to discuss?
             </motion.h2>
@@ -29,7 +29,10 @@ export const Contact = () => {
             <div className="flex flex-col justify-between gap-8 lg:gap-0">
               <div className="flex flex-col gap-3">
                 <h5 className="text-4xl mb-2">Contact</h5>
-                <a href="mailto:catalin.catrina@outlook.com" className="text-xl mb-6">
+                <a
+                  href="mailto:catalin.catrina@outlook.com"
+                  className="text-xl mb-6"
+                >
                   catalin.catrina@outlook.com ↗️
                 </a>
               </div>

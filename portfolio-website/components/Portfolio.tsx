@@ -15,7 +15,7 @@ export const Portfolio = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 3, type: "spring" }}
-            className="inline-block mb-20 text-6xl tracking-wide bg-linear-to-r from-fuchsia-600 to-sky-500 bg-clip-text text-transparent"
+            className="inline-block mb-20 text-6xl tracking-wide text-olive-100"
           >
             Portfolio
           </motion.h2>
@@ -27,7 +27,7 @@ export const Portfolio = () => {
             viewport={{ once: true }}
             transition={{ duration: 3, type: "spring" }}
             style={{ gridArea: "box-1" }}
-            className="grid-item relative border-1 border-gray-800 rounded-2xl"
+            className="grid-item relative border border-gray-800 rounded-2xl"
           >
             {/* <Image
               src={portfolioProject}
@@ -35,13 +35,13 @@ export const Portfolio = () => {
               className="z-[-1] object-cover object-top-left"
               alt="project"
             /> */}
-            <div className="hidden absolute z-[-1] inset-0 lg:flex flex-col gap-4 justify-center items-center bg-linear-to-br from purple-950 to-blue-950 text-gray-300 rounded-2xl text-center">
+            <div className="hidden absolute z-[-1] inset-0 lg:flex flex-col gap-4 justify-center items-center bg-linear-to-br from-olive-950 to-olive-900 text-gray-300 rounded-2xl text-center">
               <h1 className="text-4xl">Placeholder Image</h1>
               <p className="text-2xl">to be replaced upon project completion</p>
               <p className="text-lg md:text-xl">ETA: September 1st 2025</p>
               <p className="text-2xl">(hover card)</p>
             </div>
-            <div className="absolute inset-0 z-10 flex flex-col gap-4 justify-center items-start opacity-100 lg:opacity-0 lg:translate-y-4 lg:transition lg:hover:opacity-100 lg:hover:translate-y-0 rounded-2xl p-4 max-lg:bg-linear-to-br max-lg:from-purple-950/80 max-lg:to-blue-950/70 lg:bg-black/90 text-left text-gray-300">
+            <div className="absolute inset-0 z-10 flex flex-col gap-4 justify-center items-start opacity-100 lg:opacity-0 lg:translate-y-4 lg:transition lg:hover:opacity-100 lg:hover:translate-y-0 rounded-2xl p-4 max-lg:bg-linear-to-br from-olive-950 to-olive-900 lg:bg-olive-950/90 text-left text-gray-300">
               <Link
                 href="https://github.com/catalin-catrina/portfolio/tree/master/social-media-angular-app"
                 target="_blank"
@@ -71,21 +71,26 @@ export const Portfolio = () => {
               </Link>
             </div>
           </motion.div>
+
           <motion.div
             initial={{ opacity: 0, y: 100 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 3, type: "spring" }}
             style={{ gridArea: "box-2" }}
-            className="grid-item relative border-1 border-gray-800 rounded-2xl"
+            className="grid-item relative border border-gray-800 rounded-2xl"
           >
-            <Image
+            {/* <Image
               src={portfolioProject}
               fill
               className="z-[-1] object-cover object-center"
               alt="project"
-            />
-            <div className="absolute inset-0 z-10 flex flex-col gap-4 justify-center items-center max-lg:opacity-100 lg:opacity-0 lg:hover:opacity-100 lg:translate-y-4 lg:transition lg:hover:translate-y-0 rounded-2xl p-4 max-lg:bg-linear-to-br max-lg:from-purple-950/80 max-lg:to-blue-950/70 lg:bg-black/90 text-left text-gray-300">
+            /> */}
+            <div className="hidden absolute z-[-1] inset-0 lg:flex flex-col gap-4 justify-center items-center bg-linear-to-br from-olive-950 to-olive-900 lg:bg-olive-950/90 text-left text-gray-300">
+              <h1 className="text-4xl">To Be Announced</h1>
+              <p className="text-2xl">(hover card)</p>
+            </div>
+            <div className="absolute inset-0 z-10 flex flex-col gap-4 justify-center items-center max-lg:opacity-100 lg:opacity-0 lg:hover:opacity-100 lg:translate-y-4 lg:transition lg:hover:translate-y-0 rounded-2xl p-4 max-lg:bg-linear-to-br from-olive-950 to-olive-900 lg:bg-olive-950/90 text-left text-gray-300">
               <Link
                 href=""
                 className="w-full h-full flex flex-col gap-4 justify-center items-center"
@@ -95,13 +100,14 @@ export const Portfolio = () => {
               </Link>
             </div>
           </motion.div>
+
           <motion.div
             initial={{ opacity: 0, y: 100 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 3, type: "spring" }}
             style={{ gridArea: "box-3" }}
-            className="grid-item relative border-1 border-gray-800 rounded-2xl"
+            className="grid-item relative border border-gray-800 rounded-2xl"
           >
             {/* <Image
               src={portfolioProject}
@@ -109,7 +115,7 @@ export const Portfolio = () => {
               className="z-[-1] object-cover object-center"
               alt="project"
             /> */}
-            <div className="hidden absolute z-[-1] inset-0 lg:flex flex-col gap-4 justify-center items-center bg-linear-to-br from purple-950 to-blue-950 text-gray-300 rounded-2xl text-center">
+            <div className="hidden absolute z-[-1] inset-0 lg:flex flex-col gap-4 justify-center items-center bg-linear-to-br from-olive-950 to-olive-900 lg:bg-olive-950/90 text-left text-gray-300">
               <h1 className="text-4xl">To Be Announced</h1>
               <p className="text-2xl">(hover card)</p>
             </div>
@@ -129,13 +135,14 @@ export const Portfolio = () => {
               </Link>
             </div>
           </motion.div>
+
           <motion.div
             initial={{ opacity: 0, y: 100 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 3, type: "spring" }}
             style={{ gridArea: "box-4" }}
-            className="grid-item relative border-1 border-gray-800 rounded-2xl"
+            className="grid-item relative border border-gray-800 rounded-2xl"
           >
             {/* <Image
               src={portfolioProject}
@@ -143,7 +150,7 @@ export const Portfolio = () => {
               className="z-[-1] object-cover object-[0%_50%]"
               alt="project"
             /> */}
-            <div className="hidden absolute z-[-1] inset-0 lg:flex flex-col gap-4 justify-center items-center bg-linear-to-br from purple-950 to-blue-950 text-gray-300 rounded-2xl text-center">
+            <div className="hidden absolute z-[-1] inset-0 lg:flex flex-col gap-4 justify-center items-center bg-linear-to-br from-olive-950 to-olive-900 lg:bg-olive-950/90 text-left text-gray-300">
               <h1 className="text-4xl">To Be Announced</h1>
               <p className="text-2xl">(hover card)</p>
             </div>
